@@ -3314,5 +3314,106 @@
     "id": 1548575,
     "title": "Mercedes-Benz A-Class A200 Progressive",
     "price": 59800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1523140,
+    "title": "Mercedes-Benz A-Class Saloon A200 Progressive",
+    "from": 76500,
+    "to": 75500
+  },
+  {
+    "date": "2026-12-02",
+    "type": "new",
+    "id": 1555753,
+    "title": "Volvo XC60 T5 Momentum",
+    "price": 65500
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1550602,
+    "title": "Audi A3 Sedan 1.0A TFSI S-tronic",
+    "from": 51800,
+    "to": 50800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1549014,
+    "title": "Mercedes-Benz E-Class E200 Avantgarde",
+    "from": 81800,
+    "to": 79800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1549327,
+    "title": "BMW 7 Series 740Li Sunroof",
+    "from": 118800,
+    "to": 117500
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1553385,
+    "title": "Honda Civic 1.5A VTEC Turbo",
+    "from": 136800,
+    "to": 134800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1552765,
+    "title": "Mercedes-Benz A-Class A200 AMG Line",
+    "from": 58800,
+    "to": 56800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1546933,
+    "title": "SEAT Ibiza 1.0A EcoTSI DSG Style",
+    "from": 40800,
+    "to": 39800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1533410,
+    "title": "Volkswagen Tiguan 1.4A TSI Highline Panoramic Roof",
+    "from": 57500,
+    "to": 56500
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1530064,
+    "title": "Mercedes-Benz GLB-Class GLB180 Progressive 7-Seater",
+    "from": 164800,
+    "to": 162800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "price_change",
+    "id": 1551689,
+    "title": "Audi S3 2.0M TFSI Quattro (COE till 10/2027)",
+    "from": 15288,
+    "to": 15088
+  },
+  {
+    "date": "2026-12-02",
+    "type": "sold",
+    "id": 1551805,
+    "title": "Mercedes-Benz GLA-Class GLA200 Progressive",
+    "price": 108800
+  },
+  {
+    "date": "2026-12-02",
+    "type": "sold",
+    "id": 1492547,
+    "title": "Audi A5 Sportback Mild Hybrid 2.0A TFSI S-tronic",
+    "price": 117500
   }
 ]
