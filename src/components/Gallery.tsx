@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const SWIPE_THRESHOLD = 40; // px of horizontal travel that counts as a swipe
@@ -8,12 +8,12 @@ const SWIPE_THRESHOLD = 40; // px of horizontal travel that counts as a swipe
 function Arrow({ dir }: { dir: "prev" | "next" }) {
   return (
     <svg
-      width="20"
-      height="20"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -35,14 +35,26 @@ export default function Gallery({
   const list = images;
   const [active, setActive] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const current = list[active] ?? list[0];
   const many = list.length > 1;
 
   const go = (delta: number) =>
     setActive((i) => (i + delta + list.length) % list.length);
 
+  // Keep the active thumbnail in view inside the strip, without moving the page.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const thumb = strip?.children[active] as HTMLElement | undefined;
+    if (!strip || !thumb) return;
+    const left = thumb.offsetLeft - strip.clientWidth / 2 + thumb.clientWidth / 2;
+    strip.scrollTo({ left, behavior: "smooth" });
+  }, [active]);
+
+  // Arrows fade in on hover where a mouse exists; always shown on touch screens.
   const navBtn =
-    "absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-white backdrop-blur transition hover:bg-ink/85";
+    "absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white " +
+    "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100";
 
   return (
     <div>
@@ -70,7 +82,7 @@ export default function Gallery({
           touchStartX.current = null;
           if (Math.abs(dx) > SWIPE_THRESHOLD) go(dx < 0 ? 1 : -1);
         }}
-        className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card"
+        className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface"
       >
         {current && (
           <Image
@@ -84,7 +96,7 @@ export default function Gallery({
           />
         )}
         {sold && (
-          <span className="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-sm font-semibold text-white">
+          <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-sm font-medium text-white">
             Sold
           </span>
         )}
@@ -106,7 +118,7 @@ export default function Gallery({
             >
               <Arrow dir="next" />
             </button>
-            <span className="absolute bottom-3 right-3 rounded-full bg-ink/80 px-2.5 py-1 text-xs font-medium text-white">
+            <span className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium tabular-nums text-white backdrop-blur">
               {active + 1} / {list.length}
             </span>
           </>
@@ -114,7 +126,10 @@ export default function Gallery({
       </div>
 
       {many && (
-        <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6">
+        <div
+          ref={stripRef}
+          className="thin-scroll relative mt-3 flex gap-2 overflow-x-auto p-1 pb-2"
+        >
           {list.map((src, i) => (
             <button
               key={src}
@@ -122,13 +137,13 @@ export default function Gallery({
               onClick={() => setActive(i)}
               aria-label={`View photo ${i + 1}`}
               aria-current={i === active}
-              className={`relative aspect-square overflow-hidden rounded-lg border transition ${
+              className={`relative h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-xl bg-surface transition ${
                 i === active
-                  ? "border-accent ring-2 ring-accent"
-                  : "border-border opacity-80 hover:border-accent/60 hover:opacity-100"
+                  ? "ring-2 ring-ink ring-offset-2 ring-offset-white"
+                  : "opacity-55 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="96px" className="object-cover" />
             </button>
           ))}
         </div>

@@ -10,13 +10,17 @@ export const metadata: Metadata = {
 export default function CarsPage() {
   const cars = getAllCars();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <header className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink">Cars for sale</h1>
-        <p className="mt-2 text-muted">
-          Our complete showroom inventory, refreshed daily from our listing.
+    <div className="container-page pb-24 pt-12 sm:pt-16">
+      <header className="mb-8 sm:mb-10">
+        <p className="eyebrow">The showroom</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
+          Cars for sale
+        </h1>
+        <p className="mt-3 max-w-lg text-muted">
+          Our complete inventory, refreshed daily from our listing.
         </p>
       </header>
+      <h2 className="sr-only">Search and results</h2>
       <ListingsBrowser cars={cars} makes={getMakes()} bodyTypes={getBodyTypes()} />
     </div>
   );

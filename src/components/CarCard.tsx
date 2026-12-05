@@ -5,58 +5,49 @@ import { formatPrice, formatMileage, regYear } from "@/lib/format";
 
 export default function CarCard({ car }: { car: Car }) {
   const isSold = car.status === "s";
+  const label = [car.bodyType, regYear(car.registrationDate)].filter((v) => v && v !== "—");
+  const details = [car.mileage != null ? formatMileage(car.mileage) : null, car.transmission].filter(
+    Boolean,
+  );
+
   return (
-    <Link
-      href={`/cars/${car.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-background">
+    <Link href={`/cars/${car.slug}`} className="group block rounded-2xl">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
         <Image
           src={car.images?.[0] ?? car.image}
           alt={car.title}
           fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition duration-300 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
         />
-        {car.bodyType && (
-          <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-xs font-medium text-white">
-            {car.bodyType}
-          </span>
-        )}
         {isSold && (
-          <span className="absolute right-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">
             Sold
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 font-semibold text-ink group-hover:text-accent-strong">
-          {car.title}
-        </h3>
-
-        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
-          <span>{regYear(car.registrationDate)}</span>
-          {car.mileage != null && (
-            <>
-              <span>·</span>
-              <span>{formatMileage(car.mileage)}</span>
-            </>
+      <div className="mt-4 flex items-start justify-between gap-4 px-0.5">
+        <div className="min-w-0">
+          {label.length > 0 && (
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              {label.join(" · ")}
+            </p>
           )}
-          {car.transmission && (
-            <>
-              <span>·</span>
-              <span>{car.transmission}</span>
-            </>
-          )}
+          <h3 className="mt-1.5 line-clamp-2 text-[15px] font-medium leading-snug tracking-tight text-ink decoration-ink/30 underline-offset-4 group-hover:underline">
+            {car.title}
+          </h3>
+          {details.length > 0 && <p className="mt-1 text-sm text-muted">{details.join(" · ")}</p>}
         </div>
 
-        <div className="mt-auto pt-4">
-          <div className="text-lg font-extrabold text-ink">{formatPrice(car.price)}</div>
+        <div className="shrink-0 text-right">
+          <p className="text-base font-semibold tabular-nums tracking-tight text-ink">
+            {formatPrice(car.price)}
+          </p>
           {car.depreciation != null && (
-            <div className="text-xs text-muted">
-              Depreciation {formatPrice(car.depreciation)}/yr
-            </div>
+            <p className="mt-0.5 text-xs tabular-nums text-muted">
+              {formatPrice(car.depreciation)}/yr
+            </p>
           )}
         </div>
       </div>

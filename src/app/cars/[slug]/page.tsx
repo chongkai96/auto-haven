@@ -85,96 +85,119 @@ export default async function CarDetail({
     },
   };
 
+  const visibleSpecs = specs.filter((s) => s.value && s.value !== "—");
+
+  // Name + price. Shown above the photos on phones (so it's the first thing
+  // you see) and at the top of the side panel on desktop.
+  const summary = (
+    <>
+      {car.make && <p className="eyebrow">{car.make}</p>}
+      <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+        {car.title}
+      </h1>
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-3xl font-semibold tabular-nums tracking-tight text-ink">
+          {formatPrice(car.price)}
+        </span>
+        {car.depreciation != null && (
+          <span className="text-sm tabular-nums text-muted">
+            {formatPrice(car.depreciation)}/yr depreciation
+          </span>
+        )}
+      </div>
+      {car.instalment != null && (
+        <p className="mt-1 text-sm tabular-nums text-muted">
+          Est. instalment {formatPrice(car.instalment)}/mo
+        </p>
+      )}
+    </>
+  );
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="container-page pb-16 pt-6 sm:pt-8">
       <JsonLd data={vehicleJsonLd} />
-      <Link href="/cars" className="text-sm font-medium text-accent-strong hover:underline">
-        ← Back to all cars
+      <Link
+        href="/cars"
+        className="-ml-1 inline-flex h-11 items-center gap-1.5 px-1 text-sm text-muted transition-colors hover:text-ink"
+      >
+        <span aria-hidden="true">←</span> All cars
       </Link>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        {/* Gallery */}
-        <div>
+      <div className="mt-2 md:hidden">{summary}</div>
+
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 md:mt-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-x-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div className="md:col-start-1">
           <Gallery
             images={car.images?.length ? car.images : [car.image]}
             alt={car.title}
             sold={car.status === "s"}
           />
-
-          {car.description && (
-            <div className="mt-6 rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-semibold text-ink">Description</h2>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-soft">
-                {car.description}
-              </p>
-            </div>
-          )}
         </div>
 
-        {/* Summary / CTA */}
-        <aside className="lg:sticky lg:top-20 lg:self-start">
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-            {car.make && (
-              <div className="text-sm font-medium text-accent-strong">{car.make}</div>
-            )}
-            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink">{car.title}</h1>
+        {/* Specs + contact. Sits beside the photos on desktop, right under them on phones. */}
+        <aside className="md:col-start-2 md:row-span-2 md:row-start-1">
+          <div className="md:sticky md:top-24">
+            <div className="hidden md:block">{summary}</div>
 
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-3xl font-extrabold text-ink">{formatPrice(car.price)}</span>
-              {car.instalment != null && (
-                <span className="text-sm text-muted">
-                  ~{formatPrice(car.instalment)}/mo
-                </span>
-              )}
-            </div>
-            {car.depreciation != null && (
-              <div className="mt-1 text-sm text-muted">
-                Depreciation {formatPrice(car.depreciation)}/yr
-              </div>
-            )}
-
-            <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border pt-6 text-sm">
-              {specs
-                .filter((s) => s.value && s.value !== "—")
-                .map((s) => (
-                  <div key={s.label}>
-                    <dt className="text-muted">{s.label}</dt>
-                    <dd className="font-medium text-ink">{s.value}</dd>
-                  </div>
-                ))}
+            <dl className="border-t border-border text-sm md:mt-7">
+              {visibleSpecs.map((s) => (
+                <div
+                  key={s.label}
+                  className="flex items-baseline justify-between gap-6 border-b border-border py-3"
+                >
+                  <dt className="text-muted">{s.label}</dt>
+                  <dd className="text-right font-medium text-ink">{s.value}</dd>
+                </div>
+              ))}
             </dl>
 
-            <div className="mt-6 space-y-2">
+            <div className="mt-6">
               <ContactDialog carTitle={car.title} price={formatPrice(car.price)} />
               {car.sourceLink && (
                 <a
                   href={car.sourceLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block py-2 text-center text-xs text-muted hover:text-accent-strong"
+                  className="mt-1 block py-3 text-center text-xs text-muted transition-colors hover:text-ink"
                 >
                   View original listing on sgcarmart ↗
                 </a>
               )}
             </div>
           </div>
+        </aside>
 
-          <div className="mt-4 rounded-2xl border border-border bg-ink p-5 text-sm text-white/80">
-            <div className="font-semibold text-white">Need it serviced?</div>
-            <p className="mt-1 text-white/60">
-              {site.servicing.name} handles servicing & maintenance for this car and any other make.
-            </p>
-            <Link href="/servicing" className="mt-2 inline-block font-semibold text-revo">
-              Learn more →
+        <div className="md:col-start-1">
+          {car.description && (
+            <section className="border-t border-border pt-8">
+              <h2 className="eyebrow">Description</h2>
+              <p className="mt-4 max-w-prose whitespace-pre-line text-[15px] leading-7 text-ink-soft">
+                {car.description}
+              </p>
+            </section>
+          )}
+
+          <div className="mt-10 flex flex-col gap-4 rounded-3xl bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div>
+              <p className="font-medium tracking-tight text-ink">Need it serviced?</p>
+              <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted">
+                {`${site.servicing.name} handles servicing & maintenance for this car and any other make.`}
+              </p>
+            </div>
+            <Link href="/servicing" className="btn btn-outline shrink-0 self-start bg-white sm:self-auto">
+              Learn more
             </Link>
           </div>
-        </aside>
+        </div>
       </div>
 
       {similar.length > 0 && (
-        <section className="mt-14">
-          <h2 className="text-xl font-extrabold text-ink sm:text-2xl">Similar cars</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-20 border-t border-border pt-14">
+          <p className="eyebrow">Keep looking</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            Similar cars
+          </h2>
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {similar.map((c) => (
               <CarCard key={c.id} car={c} />
             ))}
@@ -185,12 +208,14 @@ export default async function CarDetail({
       {/* Mobile sticky contact bar */}
       <div
         data-sticky-bar
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-4 py-3 backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/90 px-5 py-3 backdrop-blur-xl md:hidden"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="truncate text-xs text-muted">{car.title}</div>
-            <div className="text-lg font-extrabold text-ink">{formatPrice(car.price)}</div>
+            <div className="text-lg font-semibold tabular-nums tracking-tight text-ink">
+              {formatPrice(car.price)}
+            </div>
           </div>
           <div className="shrink-0">
             <ContactDialog carTitle={car.title} price={formatPrice(car.price)} compact />

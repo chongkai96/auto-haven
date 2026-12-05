@@ -43,68 +43,62 @@ export default function ContactDialog({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={
-          compact
-            ? "rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
-            : "block w-full rounded-lg bg-accent px-5 py-3 text-center font-semibold text-white hover:bg-accent-strong"
-        }
+        className={compact ? "btn btn-dark" : "btn btn-dark h-12 w-full text-[15px]"}
       >
         Contact Us
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => setOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Contact our team"
-            className="w-full max-w-sm rounded-2xl bg-card p-5 shadow-xl"
+            className="w-full max-w-sm rounded-3xl bg-card p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-ink">Contact our team</h2>
-                <p className="mt-0.5 text-sm text-muted">About the {carTitle}.</p>
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-lg font-semibold tracking-tight text-ink">Contact our team</h2>
+                <p className="mt-1 text-sm leading-snug text-muted">About the {carTitle}.</p>
               </div>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="-mr-1 -mt-1 rounded-md p-1.5 text-muted hover:bg-background hover:text-ink"
+                className="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-ink"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <line x1="6" y1="6" x2="18" y2="18" />
                   <line x1="18" y1="6" x2="6" y2="18" />
                 </svg>
               </button>
             </div>
 
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-5 divide-y divide-border border-t border-border">
               {site.contact.team.map((m) => (
-                <li
-                  key={m.name}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3"
-                >
+                <li key={m.name} className="flex items-center justify-between gap-3 py-4">
                   <div>
-                    <div className="font-semibold text-ink">{m.name}</div>
-                    <div className="text-sm text-muted">+65 {m.phone}</div>
+                    <div className="font-medium tracking-tight text-ink">{m.name}</div>
+                    <div className="text-sm tabular-nums text-muted">+65 {m.phone}</div>
                   </div>
                   <div className="flex shrink-0 gap-2">
                     <a
                       href={`tel:+65${m.phone.replace(/\s/g, "")}`}
-                      className="rounded-lg border border-border px-3 py-2 text-sm font-medium text-ink hover:bg-background"
+                      className="btn btn-outline h-10 px-4"
                     >
                       Call
                     </a>
+                    {/* Dark text on WhatsApp green — white on it is unreadable (2:1). */}
                     <a
                       href={`https://wa.me/${m.whatsapp}?text=${waText}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-lg bg-[#25D366] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1ebe5d]"
+                      className="btn h-10 bg-[#25D366] px-4 text-ink hover:bg-[#3be07a]"
                     >
                       WhatsApp
                     </a>

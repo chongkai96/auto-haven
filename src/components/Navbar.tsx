@@ -34,8 +34,8 @@ export default function Navbar() {
       // (AutoHaven logo bg = #000000, RevoHaven logo bg = #101010).
       style={{ backgroundColor: onServicing ? "#101010" : "#000000" }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" className="flex shrink-0 items-center" aria-label={site.name} onClick={() => setOpen(false)}>
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
           <Image
             src={logo}
             alt={logoAlt}
@@ -47,24 +47,29 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 sm:flex sm:gap-2">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-white/10 hover:text-white ${
-                isActive(item.href) ? "bg-white/10 text-white" : "text-white/75"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-7 sm:flex" aria-label="Main">
+          {nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex h-16 items-center text-sm tracking-tight transition-colors hover:text-white ${
+                  active
+                    ? "font-medium text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white"
+                    : "text-white/60"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <a
             href={`https://wa.me/${enquireWa}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-accent-strong"
+            className="btn btn-light h-9 px-4"
           >
             Enquire
           </a>
@@ -76,9 +81,9 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="-mr-1 inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-white/10 sm:hidden"
+          className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10 sm:hidden"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
             {open ? (
               <>
                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -86,9 +91,8 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
               </>
             )}
           </svg>
@@ -97,26 +101,33 @@ export default function Navbar() {
 
       {/* Mobile menu panel */}
       {open && (
-        <nav className="border-t border-white/10 px-4 py-3 sm:hidden">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={`block rounded-md px-3 py-2.5 text-base font-medium hover:bg-white/10 hover:text-white ${
-                isActive(item.href) ? "bg-white/10 text-white" : "text-white/80"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="border-t border-white/10 px-5 pb-5 sm:hidden" aria-label="Main">
+          <ul className="divide-y divide-white/10">
+            {nav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-13 items-center justify-between py-3.5 text-lg tracking-tight ${
+                      active ? "font-medium text-white" : "text-white/65"
+                    }`}
+                  >
+                    {item.label}
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
           <a
             href={`https://wa.me/${enquireWa}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 block rounded-md bg-accent px-3 py-2.5 text-center text-base font-semibold text-white hover:bg-accent-strong"
+            className="btn btn-light mt-4 h-12 w-full text-base"
           >
             Enquire on WhatsApp
           </a>

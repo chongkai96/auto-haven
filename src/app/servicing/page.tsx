@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
+import { mapsHref, telHref } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Servicing & Maintenance",
@@ -22,7 +23,6 @@ const packages = [
     name: "Preventive Maintenance",
     blurb: "Catch issues early, before they get expensive.",
     items: ["Belts, plugs & filters", "Brakes & suspension", "Battery & electrical check", "Computer diagnostics"],
-    featured: true,
   },
   {
     name: "Major Repair Works",
@@ -36,6 +36,12 @@ const packages = [
   },
 ];
 
+const steps = [
+  ["Tell us your car", "Send your car model and the issue or service you need."],
+  ["Get a quote & slot", "We confirm the work, price and a workshop appointment."],
+  ["Drive away serviced", "We service it properly and keep you posted throughout."],
+];
+
 export default function ServicingPage() {
   const waBook = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(
     `Hi ${sv.name}, I'd like to book a service.`,
@@ -43,127 +49,157 @@ export default function ServicingPage() {
 
   return (
     <>
-      <section className="bg-ink text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <Image
-            src={sv.logo}
-            alt={sv.name}
-            width={170}
-            height={60}
-            className="h-12 w-auto object-contain"
+      {/* Hero — #101010 matches the RevoHaven logo's own background. */}
+      <section className="relative overflow-hidden bg-[#101010] text-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_85%_10%,rgba(227,92,40,0.16),transparent_70%)]"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <Image
+              src={sv.logo}
+              alt={sv.name}
+              width={170}
+              height={60}
+              className="h-11 w-auto object-contain"
+            />
+            <p className="mt-8 text-xs font-medium uppercase tracking-[0.18em] text-revo">
+              {sv.legalName} · {sv.category}
+            </p>
+            <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-6xl">
+              Servicing &amp; maintenance you can trust
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+              {sv.about} We service every make and model — not just cars bought from {site.name}.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href={waBook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-revo h-12 px-7 text-[15px]"
+              >
+                Book a service on WhatsApp
+              </a>
+              <a href={telHref(c.phone)} className="btn btn-outline-light h-12 px-7 text-[15px]">
+                Call {c.phone}
+              </a>
+            </div>
+          </div>
+          <Photo
+            src="/images/workshop-1.jpg"
+            alt="Revo Haven workshop"
+            className="aspect-[4/3] w-full rounded-3xl ring-1 ring-white/10"
           />
-          <span className="mt-5 block text-sm font-semibold uppercase tracking-wide text-revo">
-            {sv.legalName} · {sv.category}
-          </span>
-          <h1 className="mt-2 max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Servicing & maintenance you can trust
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/70">
-            {sv.about} We service every make and model — not just cars bought from {site.name}.
-          </p>
-          <a
-            href={waBook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-block rounded-lg bg-revo px-6 py-3 font-semibold text-white hover:bg-revo-strong"
-          >
-            Book a service on WhatsApp
-          </a>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">What we offer</h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {packages.map((p) => (
-            <div
-              key={p.name}
-              className={`flex flex-col rounded-2xl border p-6 ${
-                p.featured ? "border-revo bg-card shadow-md" : "border-border bg-card shadow-sm"
-              }`}
-            >
-              {p.featured && (
-                <span className="mb-3 w-fit rounded-full bg-revo px-3 py-1 text-xs font-semibold text-white">
-                  Most popular
-                </span>
-              )}
-              <h3 className="text-lg font-bold text-ink">{p.name}</h3>
-              <p className="mt-1 text-sm text-muted">{p.blurb}</p>
-              <ul className="mt-4 space-y-2 text-sm text-ink-soft">
-                {p.items.map((i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="text-revo">✓</span>
-                    {i}
+      {/* What we offer */}
+      <section className="container-page py-20 sm:py-24">
+        <p className="eyebrow text-revo-strong">Services</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          What we offer
+        </h2>
+        <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {packages.map((p, i) => (
+            <div key={p.name} className="border-t border-ink pt-5">
+              <p className="text-xs font-medium tabular-nums tracking-[0.18em] text-muted">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-ink">
+                {p.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.blurb}</p>
+              <ul className="mt-5 space-y-2.5 text-sm text-ink-soft">
+                {p.items.map((item) => (
+                  <li key={item} className="flex items-baseline gap-2.5">
+                    <span
+                      className="h-1 w-1 shrink-0 -translate-y-0.5 rounded-full bg-revo-strong"
+                      aria-hidden="true"
+                    />
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-10 text-sm text-muted">
           Pricing depends on your car&apos;s make, model and condition. Message us for a quote.
         </p>
       </section>
 
       {/* Workshop gallery */}
-      <section className="bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">Inside our workshop</h2>
-          <p className="mt-2 max-w-2xl text-muted">
+      <section className="bg-surface">
+        <div className="container-page py-20 sm:py-24">
+          <p className="eyebrow">The workshop</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Inside our workshop
+          </h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-muted">
             A fully-equipped workshop stocked with quality parts and Motul lubricants.
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Photo src="/images/workshop-1.jpg" alt="Revo Haven workshop" className="aspect-[4/3] w-full rounded-xl" />
-            <Photo src="/images/workshop-2.jpg" alt="Servicing bay" className="aspect-[4/3] w-full rounded-xl" />
-            <Photo src="/images/workshop-3.jpg" alt="Car on the lift" className="aspect-[4/3] w-full rounded-xl" />
-            <Photo src="/images/workshop-4.jpg" alt="Tools & equipment" className="aspect-[4/3] w-full rounded-xl" />
+          <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <Photo src="/images/workshop-2.jpg" alt="Servicing bay" className="aspect-[4/3] w-full rounded-2xl" />
+            <Photo src="/images/workshop-3.jpg" alt="Car on the lift" className="aspect-[4/3] w-full rounded-2xl" />
+            <Photo
+              src="/images/workshop-4.jpg"
+              alt="Tools & equipment"
+              className="col-span-2 aspect-[16/9] w-full rounded-2xl lg:col-span-1 lg:aspect-[4/3]"
+            />
           </div>
         </div>
       </section>
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">How it works</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {[
-              ["1. Tell us your car", "Send your car model and the issue or service you need."],
-              ["2. Get a quote & slot", "We confirm the work, price and a workshop appointment."],
-              ["3. Drive away serviced", "We service it properly and keep you posted throughout."],
-            ].map(([t, d]) => (
-              <div key={t} className="rounded-xl border border-border bg-card p-6">
-                <div className="font-semibold text-ink">{t}</div>
-                <p className="mt-1 text-sm text-muted">{d}</p>
-              </div>
-            ))}
-          </div>
+      {/* How it works */}
+      <section className="container-page py-20 sm:py-24">
+        <p className="eyebrow">Booking</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          How it works
+        </h2>
+        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+          {steps.map(([title, body], i) => (
+            <li key={title} className="border-t border-border pt-5">
+              <p className="text-3xl font-semibold tabular-nums tracking-tight text-revo-strong">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-4 font-semibold tracking-tight text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+            </li>
+          ))}
+        </ol>
 
-          <div className="mt-10 rounded-2xl border border-border bg-card p-6 sm:flex sm:items-center sm:justify-between">
-            <div className="text-sm text-ink-soft">
-              <div className="font-bold text-ink">{sv.legalName}</div>
-              <div className="mt-1">{c.address}</div>
-              <div className="mt-1">
-                {c.phone} ·{" "}
-                <a href={`mailto:${c.email}`} className="text-revo hover:underline">
-                  {c.email}
-                </a>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-3 sm:mt-0">
+        {/* Contact panel */}
+        <div className="mt-16 flex flex-col gap-8 rounded-3xl bg-[#101010] p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/55">Find us</p>
+            <p className="mt-3 text-xl font-semibold tracking-tight">{sv.legalName}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">{c.address}</p>
+            <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
               <a
-                href={waBook}
+                href={mapsHref(c.address)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-revo px-6 py-3 font-semibold text-white hover:bg-revo-strong"
+                className="py-1.5 text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
               >
-                Book on WhatsApp
+                Get directions ↗
               </a>
-              <Link
-                href="/cars"
-                className="rounded-lg border border-border px-6 py-3 font-semibold text-ink hover:bg-background"
-              >
-                Looking to buy instead?
-              </Link>
+              <a href={telHref(c.phone)} className="py-1.5 text-white/80 hover:text-white">
+                {c.phone}
+              </a>
+              <a href={`mailto:${c.email}`} className="py-1.5 text-white/80 hover:text-white">
+                {c.email}
+              </a>
             </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={waBook} target="_blank" rel="noopener noreferrer" className="btn btn-light h-12 px-7 text-[15px]">
+              Book on WhatsApp
+            </a>
+            <Link href="/cars" className="btn btn-outline-light h-12 px-7 text-[15px]">
+              Looking to buy instead?
+            </Link>
           </div>
         </div>
       </section>

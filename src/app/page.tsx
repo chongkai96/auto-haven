@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getInventory, getLatestCars, getMakes } from "@/lib/cars";
 import { site } from "@/lib/site";
 import CarCard from "@/components/CarCard";
 import Photo from "@/components/Photo";
-import { mapsHref, telHref } from "@/lib/format";
+import { formatPrice, mapsHref, telHref } from "@/lib/format";
 
 // Consistent line icons for the value-prop cards (same order as site.highlights).
 const HIGHLIGHT_ICONS = [
@@ -60,106 +61,133 @@ const SERVICE_ICONS = [
   </>,
 ];
 
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
 export default function Home() {
   const inventory = getInventory();
   const featured = getLatestCars(6);
+  const spotlight = featured[0];
   const makeCount = getMakes().length;
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_70%_0%,rgba(34,147,196,0.20),transparent)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-white/70">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {inventory.count} cars in stock · updated daily
-          </p>
-          <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            Quality pre-owned cars,
-            <span className="text-accent"> honestly priced.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/70">
-            {site.name} hand-picks every car in our showroom — and our own workshop,{" "}
-            {site.servicing.name}, keeps it running long after you drive away.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/cars"
-              className="rounded-lg bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-strong"
-            >
-              Browse the stock
-            </Link>
-            <Link
-              href="/servicing"
-              className="rounded-lg border border-white/20 px-6 py-3 font-semibold text-white hover:bg-white/10"
-            >
-              Book a service
-            </Link>
+      <section className="relative overflow-hidden bg-black text-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_85%_10%,rgba(34,147,196,0.16),transparent_70%)]"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
+          <div>
+            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white/60">
+              <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden="true" />
+              Used cars · Singapore
+            </p>
+            <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">
+              Quality <span className="whitespace-nowrap">pre-owned</span> cars,{" "}
+              <span className="bg-gradient-to-r from-accent to-green bg-clip-text text-transparent">
+                honestly priced.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+              {site.name} hand-picks every car in our showroom — and our own workshop,{" "}
+              {site.servicing.name}, keeps it running long after you drive away.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/cars" className="btn btn-light h-12 px-7 text-[15px]">
+                Browse the stock
+              </Link>
+              <Link href="/servicing" className="btn btn-outline-light h-12 px-7 text-[15px]">
+                Book a service
+              </Link>
+            </div>
+
+            <dl className="mt-12 flex gap-10 border-t border-white/10 pt-7 sm:gap-14">
+              {[
+                { label: "Cars in stock", value: inventory.count },
+                { label: "Brands", value: makeCount },
+                { label: "Inventory updates", value: "Daily" },
+              ].map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-xs text-white/55">{s.label}</dt>
+                  <dd className="text-2xl font-semibold tabular-nums tracking-tight">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <dl className="mt-12 flex max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            {[
-              { label: "Cars in stock", value: inventory.count },
-              { label: "Brands", value: makeCount },
-              { label: "Updated", value: "Daily" },
-            ].map((s, i) => (
-              <div key={s.label} className={`flex-1 px-4 py-4 text-center ${i > 0 ? "border-l border-white/10" : ""}`}>
-                <dt className="text-2xl font-extrabold text-accent">{s.value}</dt>
-                <dd className="mt-0.5 text-xs text-white/60">{s.label}</dd>
+          {spotlight && (
+            <Link
+              href={`/cars/${spotlight.slug}`}
+              className="group relative block overflow-hidden rounded-3xl ring-1 ring-white/10"
+            >
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={spotlight.images?.[0] ?? spotlight.image}
+                  alt={spotlight.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+                />
               </div>
-            ))}
-          </dl>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-5 pt-20 sm:p-6 sm:pt-24">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
+                    Just in
+                  </p>
+                  <p className="mt-1 truncate font-medium tracking-tight">{spotlight.title}</p>
+                </div>
+                <p className="shrink-0 text-lg font-semibold tabular-nums tracking-tight">
+                  {formatPrice(spotlight.price)}
+                </p>
+              </div>
+            </Link>
+          )}
         </div>
       </section>
 
-      {/* Real value props (from the dealer's banner) */}
-      <section className="border-b border-border bg-card">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-8 sm:gap-4 sm:py-10 lg:grid-cols-5">
-          {site.highlights.map((h, i) => {
-            const lastOdd =
-              i === site.highlights.length - 1 && site.highlights.length % 2 === 1;
-            return (
-              <li
-                key={h.title}
-                className={`flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-background px-3 py-6 text-center ${
-                  lastOdd ? "col-span-2 lg:col-span-1" : ""
-                }`}
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-accent/10 text-accent-strong">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {HIGHLIGHT_ICONS[i]}
-                  </svg>
-                </span>
-                <span className="text-sm font-semibold leading-snug text-ink">{h.title}</span>
-              </li>
-            );
-          })}
+      {/* What every car comes with (from the dealer's own banner) */}
+      <section className="border-b border-border" aria-label="What every car comes with">
+        <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-5 py-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-border lg:py-9">
+          {site.highlights.map((h, i) => (
+            <li key={h.title} className="flex items-center gap-3 lg:justify-center lg:px-4">
+              <svg {...iconProps} width="20" height="20" className="shrink-0 text-accent-strong">
+                {HIGHLIGHT_ICONS[i]}
+              </svg>
+              <span className="text-sm font-medium leading-snug tracking-tight text-ink">
+                {h.title}
+              </span>
+            </li>
+          ))}
         </ul>
       </section>
 
-      {/* Featured */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="flex items-end justify-between">
+      {/* Latest arrivals */}
+      <section className="container-page py-20 sm:py-24">
+        <div className="flex items-end justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">Latest arrivals</h2>
-            <p className="mt-1 text-muted">Fresh into the showroom.</p>
+            <p className="eyebrow">New in</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Latest arrivals
+            </h2>
           </div>
-          <Link href="/cars" className="text-sm font-semibold text-accent-strong hover:underline">
-            View all →
+          <Link
+            href="/cars"
+            className="shrink-0 py-2 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+          >
+            View all {inventory.count} →
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((car) => (
             <CarCard key={car.id} car={car} />
           ))}
@@ -167,26 +195,25 @@ export default function Home() {
       </section>
 
       {/* Showroom */}
-      <section className="bg-card">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
+      <section className="bg-surface">
+        <div className="container-page grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="text-sm font-semibold uppercase tracking-wide text-accent-strong">
-              Our showroom
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
+            <p className="eyebrow">Our showroom</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Come see them in person
             </h2>
-            <p className="mt-4 text-muted">
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
               Drop by our showroom at WCEGA Plaza to view our cars up close. No pressure — just
               honest advice and a coffee.
             </p>
-            <p className="mt-4 text-sm font-medium text-ink">
-              {site.contact.address}{" "}
+            <p className="mt-6 text-sm leading-relaxed text-ink">
+              {site.contact.address}
+              <br />
               <a
                 href={mapsHref(site.contact.address)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="whitespace-nowrap text-accent-strong hover:underline"
+                className="inline-block py-1.5 font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
               >
                 Get directions ↗
               </a>
@@ -196,81 +223,61 @@ export default function Home() {
                 href={`https://wa.me/${site.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-strong"
+                className="btn btn-dark"
               >
                 WhatsApp us
               </a>
-              <a
-                href={telHref(site.contact.phone)}
-                className="rounded-lg border border-border px-6 py-3 font-semibold text-ink hover:bg-background"
-              >
+              <a href={telHref(site.contact.phone)} className="btn btn-outline bg-white">
                 Call {site.contact.phone}
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <Photo
               src="/images/showroom-1.jpg"
               alt="AutoHaven showroom"
-              className="col-span-2 aspect-[16/9] w-full rounded-xl"
+              className="col-span-2 aspect-[16/9] w-full rounded-2xl"
             />
             <Photo
               src="/images/showroom-2.jpg"
               alt="Showroom interior"
-              className="aspect-square w-full rounded-xl"
+              className="aspect-[4/3] w-full rounded-2xl"
             />
             <Photo
               src="/images/showroom-3.jpg"
               alt="Cars on display"
-              className="aspect-square w-full rounded-xl"
+              className="aspect-[4/3] w-full rounded-2xl"
             />
           </div>
         </div>
       </section>
 
       {/* Servicing teaser */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
+      <section>
+        <div className="container-page grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="text-sm font-semibold uppercase tracking-wide text-revo">
-              {site.servicing.name}
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
-              Servicing & maintenance for every make
+            <p className="eyebrow text-revo-strong">{site.servicing.name}</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Servicing &amp; maintenance for every make
             </h2>
-            <p className="mt-4 text-muted">
-              {site.servicing.tagline} From routine servicing to major repairs, our workshop keeps
-              your car healthy — whether you bought it from us or not.
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
+              From routine servicing to major repairs, our workshop keeps your car healthy — whether
+              you bought it from us or not.
             </p>
-            <Link
-              href="/servicing"
-              className="mt-6 inline-block rounded-lg bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-soft"
-            >
+            <Link href="/servicing" className="btn btn-outline mt-8">
               Explore servicing
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <ul className="divide-y divide-border border-y border-border">
             {site.servicing.services.map((s, i) => (
-              <div key={s} className="rounded-xl border border-border bg-card p-5">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-revo/10 text-revo">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {SERVICE_ICONS[i]}
-                  </svg>
-                </span>
-                <div className="mt-3 font-semibold text-ink">{s}</div>
-              </div>
+              <li key={s} className="flex items-center gap-4 py-5">
+                <svg {...iconProps} width="22" height="22" className="shrink-0 text-revo-strong">
+                  {SERVICE_ICONS[i]}
+                </svg>
+                <span className="font-medium tracking-tight text-ink">{s}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

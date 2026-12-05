@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f7f8;
-  --foreground: #16181d;
-  --ink: #0d0f12; /* near-black, matches the logos' background */
-  --ink-soft: #2a2e37;
-  --accent: #2293c4; /* AutoHaven blue (sampled from logo) */
-  --accent-strong: #176f99;
+  --background: #ffffff;
+  --surface: #f5f5f7; /* quiet alternate band / field fill */
+  --foreground: #0b0b0c;
+  --ink: #0b0b0c;
+  --ink-soft: #2c2c30;
+  --accent: #2293c4; /* AutoHaven blue (sampled from logo) — decorative / on dark */
+  --accent-strong: #176f99; /* blue that passes contrast as text on white */
   --green: #93c13e; /* AutoHaven / RevoHaven lime-green (sampled) */
   --green-strong: #74a02e;
-  --revo: #e35c28; /* RevoHaven flame orange (sampled) */
-  --revo-strong: #c4431a;
-  --muted: #6b7280;
+  --revo: #e35c28; /* RevoHaven flame orange (sampled) — decorative / on dark */
+  --revo-strong: #c4431a; /* orange that passes contrast on white */
+  --muted: #6b6b73;
   --card: #ffffff;
-  --border: #e6e7eb;
+  --border: #e6e6ea;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -39,6 +41,42 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Shared building blocks. Kept in the components layer so one-off utility
+   classes on an element can still override them. */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium tracking-tight whitespace-nowrap transition-colors;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-ink-soft;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-white/85;
+  }
+  .btn-outline {
+    @apply border border-border bg-transparent text-ink hover:bg-surface;
+  }
+  .btn-outline-light {
+    @apply border border-white/25 text-white hover:bg-white/10;
+  }
+  .btn-revo {
+    @apply bg-revo-strong text-white hover:brightness-110;
+  }
+
+  .field {
+    @apply h-11 w-full rounded-full border border-transparent bg-surface px-4 text-sm text-ink transition-colors placeholder:text-muted hover:border-border focus:border-ink/25 focus:bg-white;
+  }
 }
 
 /* Visible keyboard focus everywhere (mouse clicks don't trigger it). Kept
@@ -50,7 +88,7 @@ body {
 
 /* On phones/tablets the car page pins a contact bar to the bottom of the
    screen — give the footer room so the bar never covers its last line. */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   body:has([data-sticky-bar]) footer {
     padding-bottom: 4.5rem;
   }
@@ -66,9 +104,18 @@ body {
   }
 }
 
-/* Hide number-input spinners on filter fields */
+/* Hide number-input spinners and the native search clear button on fields */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Slim, unobtrusive scrollbar for the gallery thumbnail strip */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
