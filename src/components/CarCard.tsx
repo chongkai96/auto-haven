@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Car } from "@/lib/cars";
 import { formatPrice, formatMileage, regYear } from "@/lib/format";
+import DepreciationIcon from "./DepreciationIcon";
 
 export default function CarCard({ car }: { car: Car }) {
   const isSold = car.status === "s";
@@ -45,7 +46,12 @@ export default function CarCard({ car }: { car: Car }) {
             {formatPrice(car.price)}
           </p>
           {car.depreciation != null && (
-            <p className="mt-0.5 text-xs tabular-nums text-muted">
+            <p
+              className="mt-0.5 flex items-center justify-end gap-1 text-xs tabular-nums text-muted"
+              title="Depreciation per year"
+            >
+              <DepreciationIcon size={13} />
+              <span className="sr-only">Depreciation </span>
               {formatPrice(car.depreciation)}/yr
             </p>
           )}

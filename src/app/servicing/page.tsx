@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
@@ -49,28 +48,18 @@ export default function ServicingPage() {
 
   return (
     <>
-      {/* Hero — #101010 matches the RevoHaven logo's own background. */}
-      <section className="relative overflow-hidden bg-[#101010] text-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_85%_10%,rgba(227,92,40,0.16),transparent_70%)]"
-          aria-hidden="true"
-        />
-        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
+      {/* Hero — light, so the black header reads as a separate bar. (The RevoHaven
+          logo already shows in the header on this page.) */}
+      <section className="bg-surface">
+        <div className="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
           <div>
-            <Image
-              src={sv.logo}
-              alt={sv.name}
-              width={170}
-              height={60}
-              className="h-11 w-auto object-contain"
-            />
-            <p className="mt-8 text-xs font-medium uppercase tracking-[0.18em] text-revo">
+            <p className="eyebrow text-revo-strong">
               {sv.legalName} · {sv.category}
             </p>
-            <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-6xl">
+            <h1 className="mt-6 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[3.5rem] xl:text-6xl">
               Servicing &amp; maintenance you can trust
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
               {sv.about} We service every make and model — not just cars bought from {site.name}.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -82,7 +71,7 @@ export default function ServicingPage() {
               >
                 Book a service on WhatsApp
               </a>
-              <a href={telHref(c.phone)} className="btn btn-outline-light h-12 px-7 text-[15px]">
+              <a href={telHref(c.phone)} className="btn btn-outline h-12 bg-white px-7 text-[15px]">
                 Call {c.phone}
               </a>
             </div>
@@ -90,7 +79,7 @@ export default function ServicingPage() {
           <Photo
             src="/images/workshop-1.jpg"
             alt="Revo Haven workshop"
-            className="aspect-[4/3] w-full rounded-3xl ring-1 ring-white/10"
+            className="aspect-[4/3] w-full rounded-3xl shadow-[0_32px_64px_-32px_rgba(0,0,0,0.45)] ring-1 ring-black/5"
           />
         </div>
       </section>

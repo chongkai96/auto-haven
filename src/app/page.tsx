@@ -80,45 +80,44 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-black text-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_85%_10%,rgba(34,147,196,0.16),transparent_70%)]"
-          aria-hidden="true"
-        />
-        <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
+      <section className="bg-surface">
+        <div className="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
           <div>
-            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden="true" />
+            <p className="eyebrow flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-strong" aria-hidden="true" />
               Used cars · Singapore
             </p>
-            <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">
+            <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">
               Quality <span className="whitespace-nowrap">pre-owned</span> cars,{" "}
-              <span className="bg-gradient-to-r from-accent to-green bg-clip-text text-transparent">
+              {/* Logo blue → logo green, darkened so it stays readable on a light background. */}
+              <span className="bg-gradient-to-r from-accent-strong to-[#5f8a22] bg-clip-text text-transparent">
                 honestly priced.
               </span>
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
               {site.name} hand-picks every car in our showroom — and our own workshop,{" "}
               {site.servicing.name}, keeps it running long after you drive away.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/cars" className="btn btn-light h-12 px-7 text-[15px]">
+              <Link href="/cars" className="btn btn-dark h-12 px-7 text-[15px]">
                 Browse the stock
               </Link>
-              <Link href="/servicing" className="btn btn-outline-light h-12 px-7 text-[15px]">
+              <Link href="/servicing" className="btn btn-outline h-12 bg-white px-7 text-[15px]">
                 Book a service
               </Link>
             </div>
 
-            <dl className="mt-12 flex gap-10 border-t border-white/10 pt-7 sm:gap-14">
+            <dl className="mt-12 flex gap-10 border-t border-border pt-7 sm:gap-14">
               {[
                 { label: "Cars in stock", value: inventory.count },
                 { label: "Brands", value: makeCount },
                 { label: "Inventory updates", value: "Daily" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col-reverse">
-                  <dt className="mt-1 text-xs text-white/55">{s.label}</dt>
-                  <dd className="text-2xl font-semibold tabular-nums tracking-tight">{s.value}</dd>
+                  <dt className="mt-1 text-xs text-muted">{s.label}</dt>
+                  <dd className="text-2xl font-semibold tabular-nums tracking-tight text-ink">
+                    {s.value}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -127,7 +126,7 @@ export default function Home() {
           {spotlight && (
             <Link
               href={`/cars/${spotlight.slug}`}
-              className="group relative block overflow-hidden rounded-3xl ring-1 ring-white/10"
+              className="group relative block overflow-hidden rounded-3xl text-white shadow-[0_32px_64px_-32px_rgba(0,0,0,0.45)] ring-1 ring-black/5"
             >
               <div className="relative aspect-[4/3]">
                 <Image

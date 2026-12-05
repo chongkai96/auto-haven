@@ -6,6 +6,7 @@ import Gallery from "@/components/Gallery";
 import ContactDialog from "@/components/ContactDialog";
 import CarCard from "@/components/CarCard";
 import JsonLd from "@/components/JsonLd";
+import DepreciationIcon from "@/components/DepreciationIcon";
 import { formatPrice, formatMileage } from "@/lib/format";
 import { site } from "@/lib/site";
 
@@ -100,7 +101,8 @@ export default async function CarDetail({
           {formatPrice(car.price)}
         </span>
         {car.depreciation != null && (
-          <span className="text-sm tabular-nums text-muted">
+          <span className="inline-flex items-center gap-1.5 text-sm tabular-nums text-muted">
+            <DepreciationIcon size={15} />
             {formatPrice(car.depreciation)}/yr depreciation
           </span>
         )}
