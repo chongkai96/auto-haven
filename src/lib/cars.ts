@@ -39,7 +39,17 @@ export type Inventory = {
   cars: Car[];
 };
 
-const inventory = listings as Inventory;
+const raw = listings as unknown as Inventory;
+
+// sgcarmart sometimes reports mileage as the string "N.A." — normalise to null
+// here so every consumer (cards, sorting, structured data) sees number | null.
+const inventory: Inventory = {
+  ...raw,
+  cars: raw.cars.map((c) => ({
+    ...c,
+    mileage: typeof c.mileage === "number" ? c.mileage : null,
+  })),
+};
 
 export function getInventory(): Inventory {
   return inventory;

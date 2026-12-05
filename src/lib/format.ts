@@ -10,6 +10,16 @@ export function formatMileage(km: number | null): string {
   return km.toLocaleString("en-SG") + " km";
 }
 
+/** "+65 9657 9676" -> "tel:+6596579676" */
+export function telHref(phone: string): string {
+  return "tel:" + phone.replace(/[^\d+]/g, "");
+}
+
+/** Google Maps search link for a street address. */
+export function mapsHref(address: string): string {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
+}
+
 /** "09-Sep-2008" -> "2008" */
 export function regYear(date: string | null): string {
   if (!date) return "—";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,17 +8,24 @@ import { nav, site } from "@/lib/site";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // Remember which page the mobile menu was opened on, so it closes by itself
+  // as soon as the route changes (including browser Back/Forward).
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt !== null && openAt === pathname;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) =>
+    setOpenAt((prev) => {
+      const wasOpen = prev !== null && prev === pathname;
+      const value = typeof next === "function" ? next(wasOpen) : next;
+      return value ? pathname : null;
+    });
 
   const onServicing = pathname?.startsWith("/servicing");
   const logo = onServicing ? site.servicing.logo : site.logo;
   const logoAlt = onServicing ? site.servicing.name : site.name;
   const enquireWa = onServicing ? site.servicing.contact.whatsapp : site.contact.whatsapp;
 
-  // Close the mobile menu whenever the route changes.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : Boolean(pathname?.startsWith(href));
 
   return (
     <header
@@ -45,7 +52,10 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-white/10 hover:text-white ${
+                isActive(item.href) ? "bg-white/10 text-white" : "text-white/75"
+              }`}
             >
               {item.label}
             </Link>
@@ -93,7 +103,10 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block rounded-md px-3 py-2.5 text-base font-medium text-white/80 hover:bg-white/10 hover:text-white"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`block rounded-md px-3 py-2.5 text-base font-medium hover:bg-white/10 hover:text-white ${
+                isActive(item.href) ? "bg-white/10 text-white" : "text-white/80"
+              }`}
             >
               {item.label}
             </Link>

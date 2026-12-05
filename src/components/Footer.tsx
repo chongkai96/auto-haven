@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
+import { mapsHref, telHref } from "@/lib/format";
 
 export default function Footer() {
   return (
@@ -34,13 +35,26 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-white">Contact</h3>
           <ul className="mt-3 space-y-2 text-sm text-white/60">
-            <li>{site.contact.phone}</li>
+            <li>
+              <a href={telHref(site.contact.phone)} className="hover:text-accent">
+                {site.contact.phone}
+              </a>
+            </li>
             <li>
               <a href={`mailto:${site.contact.email}`} className="hover:text-accent">
                 {site.contact.email}
               </a>
             </li>
-            <li>{site.contact.address}</li>
+            <li>
+              <a
+                href={mapsHref(site.contact.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent"
+              >
+                {site.contact.address}
+              </a>
+            </li>
           </ul>
         </div>
 

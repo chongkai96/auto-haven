@@ -86,7 +86,7 @@ export default async function CarDetail({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 pb-28 lg:pb-10">
+    <div className="mx-auto max-w-6xl px-4 py-10">
       <JsonLd data={vehicleJsonLd} />
       <Link href="/cars" className="text-sm font-medium text-accent-strong hover:underline">
         ← Back to all cars
@@ -183,7 +183,10 @@ export default async function CarDetail({
       )}
 
       {/* Mobile sticky contact bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div
+        data-sticky-bar
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-4 py-3 backdrop-blur lg:hidden"
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="truncate text-xs text-muted">{car.title}</div>

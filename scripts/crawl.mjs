@@ -147,7 +147,7 @@ function normalize(r) {
     instalment: r.instalment?.installment ?? null,
     registrationDate: r.registration_date ?? null,
     coeLeft: r.coeLeft ?? null,
-    mileage: r.mileage ?? null,
+    mileage: typeof r.mileage === "number" ? r.mileage : null, // source sends "N.A." when unknown
     engineCapacity: r.engine_capacity ?? null,
     transmission: r.transmission ?? null,
     fuelType: r.fuel_type ?? null,

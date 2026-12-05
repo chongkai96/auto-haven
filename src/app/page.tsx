@@ -3,6 +3,7 @@ import { getInventory, getLatestCars, getMakes } from "@/lib/cars";
 import { site } from "@/lib/site";
 import CarCard from "@/components/CarCard";
 import Photo from "@/components/Photo";
+import { mapsHref, telHref } from "@/lib/format";
 
 // Consistent line icons for the value-prop cards (same order as site.highlights).
 const HIGHLIGHT_ICONS = [
@@ -179,7 +180,17 @@ export default function Home() {
               Drop by our showroom at WCEGA Plaza to view our cars up close. No pressure — just
               honest advice and a coffee.
             </p>
-            <p className="mt-4 text-sm font-medium text-ink">{site.contact.address}</p>
+            <p className="mt-4 text-sm font-medium text-ink">
+              {site.contact.address}{" "}
+              <a
+                href={mapsHref(site.contact.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap text-accent-strong hover:underline"
+              >
+                Get directions ↗
+              </a>
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={`https://wa.me/${site.contact.whatsapp}`}
@@ -190,7 +201,7 @@ export default function Home() {
                 WhatsApp us
               </a>
               <a
-                href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+                href={telHref(site.contact.phone)}
                 className="rounded-lg border border-border px-6 py-3 font-semibold text-ink hover:bg-background"
               >
                 Call {site.contact.phone}

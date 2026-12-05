@@ -41,6 +41,31 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Visible keyboard focus everywhere (mouse clicks don't trigger it). Kept
+   unlayered on purpose so it wins over utility classes. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* On phones/tablets the car page pins a contact bar to the bottom of the
+   screen — give the footer room so the bar never covers its last line. */
+@media (max-width: 1023px) {
+  body:has([data-sticky-bar]) footer {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Hide number-input spinners on filter fields */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {

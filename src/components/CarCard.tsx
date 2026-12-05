@@ -37,8 +37,12 @@ export default function CarCard({ car }: { car: Car }) {
 
         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
           <span>{regYear(car.registrationDate)}</span>
-          <span>·</span>
-          <span>{formatMileage(car.mileage)}</span>
+          {car.mileage != null && (
+            <>
+              <span>·</span>
+              <span>{formatMileage(car.mileage)}</span>
+            </>
+          )}
           {car.transmission && (
             <>
               <span>·</span>

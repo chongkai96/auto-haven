@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getInventory } from "@/lib/cars";
 import { site } from "@/lib/site";
 import Photo from "@/components/Photo";
+import { mapsHref, telHref } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "About & Contact",
@@ -42,9 +43,22 @@ export default function AboutPage() {
           <h2 className="font-bold text-ink">{site.name} — Sales</h2>
           <p className="text-xs text-muted">{site.legalName}</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-            <li>{c.address}</li>
             <li>
-              <span className="text-muted">Phone:</span> {c.phone}
+              {c.address}{" "}
+              <a
+                href={mapsHref(c.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap font-medium text-accent-strong hover:underline"
+              >
+                Get directions ↗
+              </a>
+            </li>
+            <li>
+              <span className="text-muted">Phone:</span>{" "}
+              <a href={telHref(c.phone)} className="text-accent-strong hover:underline">
+                {c.phone}
+              </a>
             </li>
             <li>
               <span className="text-muted">Email:</span>{" "}
@@ -67,9 +81,22 @@ export default function AboutPage() {
           <h2 className="font-bold text-ink">{site.servicing.name} — Servicing</h2>
           <p className="text-xs text-muted">{site.servicing.legalName}</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-            <li>{sc.address}</li>
             <li>
-              <span className="text-muted">Phone:</span> {sc.phone}
+              {sc.address}{" "}
+              <a
+                href={mapsHref(sc.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap font-medium text-revo hover:underline"
+              >
+                Get directions ↗
+              </a>
+            </li>
+            <li>
+              <span className="text-muted">Phone:</span>{" "}
+              <a href={telHref(sc.phone)} className="text-revo hover:underline">
+                {sc.phone}
+              </a>
             </li>
             <li>
               <span className="text-muted">Email:</span>{" "}
