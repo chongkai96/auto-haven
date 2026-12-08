@@ -3444,5 +3444,12 @@
     "id": 1546379,
     "title": "Volkswagen Scirocco 2.0A TSI Sunroof (COE till 04/2030)",
     "price": 36888
+  },
+  {
+    "date": "2026-12-08",
+    "type": "sold",
+    "id": 1549013,
+    "title": "Opel Astra 1.0A Turbo IntelliLux LED",
+    "price": 22800
   }
 ]
