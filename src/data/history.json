@@ -3451,5 +3451,93 @@
     "id": 1549013,
     "title": "Opel Astra 1.0A Turbo IntelliLux LED",
     "price": 22800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1555328,
+    "title": "Kia Cerato 1.6A SX Sunroof",
+    "from": 42800,
+    "to": 41800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1552626,
+    "title": "Audi Q5 2.0A TFSI Quattro S-tronic Sport Panoramic Roof",
+    "from": 92800,
+    "to": 91800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1551689,
+    "title": "Audi S3 2.0M TFSI Quattro (New 5-yr COE)",
+    "from": 79888,
+    "to": 78800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1523140,
+    "title": "Mercedes-Benz A-Class Saloon A200 Progressive",
+    "from": 75500,
+    "to": 74500
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1553385,
+    "title": "Honda Civic 1.5A VTEC Turbo",
+    "from": 134800,
+    "to": 133800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1550602,
+    "title": "Audi A3 Sedan 1.0A TFSI S-tronic",
+    "from": 50800,
+    "to": 49800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1549328,
+    "title": "BMW X2 sDrive20i M-Sport X",
+    "from": 62800,
+    "to": 61800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1543364,
+    "title": "Mercedes-Benz C-Class C180 Avantgarde",
+    "from": 116800,
+    "to": 115800
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1530064,
+    "title": "Mercedes-Benz GLB-Class GLB180 Progressive 7-Seater",
+    "from": 162800,
+    "to": 161500
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1543658,
+    "title": "Mercedes-Benz B-Class B200 Progressive",
+    "from": 70500,
+    "to": 69500
+  },
+  {
+    "date": "2026-12-09",
+    "type": "price_change",
+    "id": 1552765,
+    "title": "Mercedes-Benz A-Class A200 AMG Line",
+    "from": 56800,
+    "to": 55500
   }
 ]
