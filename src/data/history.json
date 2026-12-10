@@ -3539,5 +3539,19 @@
     "title": "Mercedes-Benz A-Class A200 AMG Line",
     "from": 56800,
     "to": 55500
+  },
+  {
+    "date": "2026-12-10",
+    "type": "new",
+    "id": 1557935,
+    "title": "Mercedes-Benz GLB-Class GLB180 Progressive",
+    "price": 122000
+  },
+  {
+    "date": "2026-12-10",
+    "type": "new",
+    "id": 1557844,
+    "title": "SEAT Arona 1.0A EcoTSI Style",
+    "price": 40800
   }
 ]
